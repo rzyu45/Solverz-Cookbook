@@ -32,7 +32,13 @@ def build_and_solve(pf, loopeqn):
     m = epsn.mdl(dyn=False, loopeqn=loopeqn)
     _add_pq_pins(m, pf, loopeqn)
     spf, y0 = m.create_instance()
-    mdl = made_numerical(spf, y0, sparse=True)
+    mdl = made_numerical(
+        spf,
+        y0,
+        sparse=True,
+        backend='module' if loopeqn else 'inline',
+        jit=False,
+    )
     # Perturb slightly so NR actually iterates.  Mutate the underlying
     # flat array (Vars doesn't expose a public copy — we want a fresh
     # one anyway).
