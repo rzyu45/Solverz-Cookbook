@@ -229,7 +229,7 @@ model.eqn_omega_coi = Eqn("eqn_omega_coi", model.omega_coi - omega_coi)
 
 # %% Solve
 sdae, y0 = model.create_instance()
-dae = made_numerical(sdae, y0, sparse=True)
+dae = made_numerical(sdae, y0, sparse=True, backend="module")
 
 sol0 = Rodas(dae, [0, 100 * 3600], y0, Opt(pbar=True))
 
